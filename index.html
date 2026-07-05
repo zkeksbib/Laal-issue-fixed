@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN NOT AVAILABLE ISSUED FIXED</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; background: #000; font-family: 'Montserrat', sans-serif; overflow: hidden; }
+        canvas { position: absolute; top: 0; left: 0; z-index: 0; }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.2); /* Deep transparent */
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 255, 0, 0.4);
+            padding: 30px;
+            border-radius: 25px;
+            width: 300px;
+            text-align: center;
+        }
+
+        h2 { color: #0f0; margin-bottom: 20px; font-weight: 800; letter-spacing: 2px; }
+
+        input, select {
+            width: 100%; padding: 12px; margin: 10px 0;
+            background: rgba(0, 255, 0, 0.05); border: 1px solid #0f0;
+            color: #0f0; border-radius: 10px; box-sizing: border-box;
+            font-weight: 800; text-align: center;
+        }
+
+        /* Fully Transparent VIP Buttons */
+        .btn {
+            display: block; width: 100%; padding: 12px; margin: 10px 0;
+            background: transparent; color: #0f0; border: 2px solid #0f0;
+            border-radius: 10px; font-weight: 800; cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #0f0; color: #000; }
+
+        .footer { color: #0f0; font-size: 10px; margin-top: 15px; font-weight: 800; }
+    </style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+    <div class="card">
+        <h2>ALPHA HUB</h2>
+        <input type="text" id="phone" placeholder="ENTER NUMBER">
+        <select id="lang">
+            <option value="ru">RUSSIAN APPEAL</option>
+            <option value="fr">FRENCH APPEAL</option>
+            <option value="ar">ARABIC APPEAL</option>
+        </select>
+        <button class="btn" onclick="sendAppeal()">SEND APPEAL</button>
+        <button class="btn" onclick="window.open('https://t.me/pantherotpgroup')">TG CHANNEL</button>
+        <button class="btn" onclick="window.open('https://t.me/dgafAlpha')">OWNER SUPPORT</button>
+        <div class="footer">DEVELOPED BY ALPHA</div>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    const chars = "01";
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function draw() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#0F0";
+        ctx.font = fontSize + "px monospace";
+        drops.forEach((drop, i) => {
+            const text = chars[Math.floor(Math.random() * chars.length)];
+            ctx.fillText(text, i * fontSize, drop * fontSize);
+            if (drop * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        });
+    }
+    setInterval(draw, 33);
+
+    function sendAppeal() {
+        const phone = document.getElementById('phone').value;
+        const lang = document.getElementById('lang').value;
+        let body = "";
+        if (lang === 'ru') body = `Здравствуйте, я не могу войти в свою учетную запись. Ошибка: «Вход недоступен» (Login not available). Мой номер: ${phone}. Прошу помочь.`;
+        else if (lang === 'fr') body = `Bonjour, je ne peux pas accéder à mon compte. Erreur : « Connexion non disponible » (Login not available). Mon numéro : ${phone}. Veuillez m'aider.`;
+        else body = `مرحباً، لا يمكنني تسجيل الدخول إلى حسابي. خطأ: "Login not available". رقمي هو: ${phone}. يرجى المساعدة.`;
+        
+        window.location.href = `mailto:support@support.whatsapp.com?subject=LOGIN NOT AVAILABLE ISSUE&body=${encodeURIComponent(body)}`;
+    }
+</script>
+</body>
+</html>
